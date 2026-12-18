@@ -1,38 +1,18 @@
 ## Software Design
 
-### General Coding Principles
-
-IMPORTANT: You use an idiomatic, object-oriented style (Java-esque principles).
-
-* Keep each concern in exactly one home. A mechanism whose parts are only correct in combination is
-  a single class with private parts and a minimal public surface; helpers and constants used by only
-  one abstraction are internal to it.
-* Enforce invariants through structure and visibility; interfaces must not permit forbidden states.
-
-### Simplicity
-
-IMPORTANT: Keep implementation complexity proportional to the feature's value.
-
-* Do not add substantial custom code, state, metadata, persistence or abstractions for cosmetic or
-  minor conveniences; if a minor feature would require this, omit it and briefly explain the tradeoff.
-* Prefer standard framework behavior and reuse existing data and mechanisms.
-* Do not invent requirements to justify complexity.
-* Judge a refactor by its call sites as well as its declaration; it needs a concrete benefit.
-  Redundant copy wrappers, unwieldy positional argument lists and duplicate interfaces for
-  constructor parameters are not improvements.
+Read and apply `mem:global/oraios/oop` for object-oriented design.
 
 ### Data Modelling and Interfaces
 
 * Derive types from runtime schemas via schema inference instead of repeating their fields;
   distinguish input and output types where defaults or transforms apply.
-* For non-trivial interfaces, expect explicitly typed abstractions rather than bare functions
-  (strategy pattern); prefer object-oriented abstractions over low-level data structures.
 * Prefer named classes for internally constructed domain records where explicit construction aids
   readability or navigation; behavior is not required. Do not convert shapes mechanically: keep
   schema-derived types, external contracts and framework configuration structural, and avoid classes
   that add only ceremony.
 * Data-class constructors take their actual inputs directly (normally `public readonly` parameter
-  properties), never a copy of the finished object.
+  properties), never a copy of the finished object. Avoid duplicating a data type solely to describe
+  its constructor parameters.
 * Use string enums for closed sets of identifiers (e.g. table or column names); type parameters as
   the enum and convert external strings at validated boundaries.
 
